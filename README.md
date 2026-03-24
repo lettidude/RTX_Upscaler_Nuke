@@ -23,7 +23,7 @@
 - **NVIDIA RTX GPU** with Tensor Cores
 - **NVIDIA drivers 560+** (Studio or Game Ready)
 - **Python 3.10+** installed and in PATH
-- **Nuke 14+**
+- **Nuke 13+**
 
 ## Installation
 
