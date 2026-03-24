@@ -1,6 +1,5 @@
 # RTX Video Super Resolution for Nuke
 
-![NVIDIA RTX](RTX_icon.png)
 
 **AI-powered video/image upscaler for Foundry Nuke using NVIDIA RTX Tensor Cores.**
 
