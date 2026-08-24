@@ -37,7 +37,8 @@ if errorlevel 1 (
 )
 
 echo  [4/5] Installing nvidia-vfx, opencv, numpy ...
-_venv\Scripts\pip.exe install nvidia-vfx opencv-python-headless numpy --quiet
+REM opencv pinned to 4.x: the 5.x wheels are built without the OpenEXR codec
+_venv\Scripts\pip.exe install nvidia-vfx opencv-python-headless==4.12.0.88 numpy --quiet
 if errorlevel 1 (
     echo.
     echo  [ERROR] nvidia-vfx install failed.

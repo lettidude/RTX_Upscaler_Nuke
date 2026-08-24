@@ -29,6 +29,10 @@ import ctypes
 # Block OpenCV DLL injection at startup
 os.environ["OPENCV_SKIP_DLLPATHS"] = "1"
 
+# Enable the EXR codec (disabled by default in OpenCV builds; without this
+# every cv2.imread of an .exr returns None)
+os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
+
 # Strip cv2 paths from PATH (injected by opencv .pth files)
 _path = os.environ.get("PATH", "")
 os.environ["PATH"] = os.pathsep.join(
@@ -104,10 +108,15 @@ def _is_same_res_mode(quality_str):
 
 def load_image(path: str) -> np.ndarray:
     """Load any image format -> float32 RGB HWC [0,1]."""
-    img = cv2.imread(path, cv2.IMREAD_ANYCOLOR | cv2.IMREAD_ANYDEPTH)
+    img = cv2.imread(path, cv2.IMREAD_UNCHANGED)
     if img is None:
         raise IOError(f"Cannot load: {path}")
-    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    if img.ndim == 2:
+        img = cv2.cvtColor(img, cv2.COLOR_GRAY2RGB)
+    elif img.shape[2] == 4:
+        img = cv2.cvtColor(img, cv2.COLOR_BGRA2RGB)
+    else:
+        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     if img.dtype == np.uint16:
         return img.astype(np.float32) / 65535.0
     elif img.dtype == np.uint8:
